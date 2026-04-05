@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebNova - Création de sites web</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#0f172a;color:white;}
+
+/* HEADER */
+header{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:linear-gradient(135deg,#0f172a,#1e293b);
+}
+
+header h1{
+  font-size:3rem;
+  margin-bottom:10px;
+}
+
+header p{
+  opacity:0.8;
+}
+
+.btn{
+  margin-top:20px;
+  padding:15px 30px;
+  background:#22c55e;
+  border-radius:30px;
+  text-decoration:none;
+  color:white;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.1);
+}
+
+/* SECTIONS */
+section{
+  padding:80px 20px;
+  text-align:center;
+}
+
+h2{
+  margin-bottom:40px;
+  font-size:2rem;
+}
+
+/* CARDS */
+.cards{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:25px;
+}
+
+.card{
+  background:#1e293b;
+  padding:25px;
+  border-radius:15px;
+  width:260px;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+}
+
+/* PRICING */
+.price{
+  font-size:2rem;
+  color:#22c55e;
+}
+
+/* CONTACT */
+form input, form textarea{
+  width:90%;
+  padding:12px;
+  margin:10px;
+  border-radius:5px;
+  border:none;
+}
+
+/* FOOTER */
+footer{
+  background:#020617;
+  padding:20px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  header h1{font-size:2rem;}
+  .card{width:90%;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>WebNova</h1>
+  <p>Des sites web modernes qui attirent des clients 🚀</p>
+  <a href="#contact" class="btn">Créer mon site</a>
+</header>
+
+<section>
+  <h2>Pourquoi choisir WebNova ?</h2>
+  <div class="cards">
+    <div class="card">⚡ Rapide (48h)</div>
+    <div class="card">📱 Mobile parfait</div>
+    <div class="card">🎨 Design premium</div>
+    <div class="card">💼 Résultats clients</div>
+  </div>
+</section>
+
+<section>
+  <h2>Mes services</h2>
+  <div class="cards">
+    <div class="card">Site vitrine</div>
+    <div class="card">E-commerce</div>
+    <div class="card">Portfolio</div>
+  </div>
+</section>
+
+<section>
+  <h2>Tarifs</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Starter</h3>
+      <p>1 page</p>
+      <p class="price">79€</p>
+    </div>
+    <div class="card">
+      <h3>Business</h3>
+      <p>Site complet</p>
+      <p class="price">199€</p>
+    </div>
+    <div class="card">
+      <h3>Premium</h3>
+      <p>Tout inclus</p>
+      <p class="price">399€</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Email : webnova.contact@gmail.com</p>
+
+  <form id="form">
+    <input type="text" placeholder="Nom" required>
+    <input type="email" placeholder="Email" required>
+    <textarea placeholder="Votre projet..." required></textarea>
+    <button class="btn">Envoyer</button>
+  </form>
+</section>
+
+<footer>
+  © 2026 WebNova - Tous droits réservés
+</footer>
+
+<script>
+// animation simple + bot
+document.getElementById("form").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  alert("🚀 Merci ! Votre demande a été envoyée.");
+
+  setTimeout(()=>{
+    alert("👋 Bonjour ! Je vous réponds très rapidement avec un devis.");
+  },1500);
+});
+</script>
+<!-- CHATBOT -->
+<div id="chatbot">
+  <div id="chat-header">💬 Besoin d'aide ?</div>
+  <div id="chat-body"></div>
+  <input type="text" id="chat-input" placeholder="Écris un message...">
+</div>
+
+<style>
+#chatbot{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  width:300px;
+  background:white;
+  color:black;
+  border-radius:10px;
+  box-shadow:0 5px 20px rgba(0,0,0,0.3);
+  overflow:hidden;
+  font-size:14px;
+}
+#chat-header{
+  background:#22c55e;
+  color:white;
+  padding:10px;
+  cursor:pointer;
+}
+#chat-body{
+  height:200px;
+  padding:10px;
+  overflow-y:auto;
+}
+#chat-input{
+  width:100%;
+  border:none;
+  padding:10px;
+}
+</style>
+
+<script>
+const input = document.getElementById("chat-input");
+const body = document.getElementById("chat-body");
+
+input.addEventListener("keypress", function(e){
+  if(e.key === "Enter"){
+    let msg = input.value;
+    body.innerHTML += "<p><b>Vous :</b> " + msg + "</p>";
+
+    setTimeout(()=>{
+      body.innerHTML += "<p><b>WebNova :</b> Merci ! Je peux créer votre site rapidement. Quel est votre budget ?</p>";
+    },800);
+
+    input.value="";
+    body.scrollTop = body.scrollHeight;
+  }
+});
+</script>
+</body>
+</html>
+<a href="https://buy.stripe.com/test" class="btn">Commander maintenant</a>
+<p>+20 clients satisfaits ⭐⭐⭐⭐⭐</p>
+/* animation apparition */
+.card{
+  opacity:0;
+  transform:translateY(30px);
+  animation:fadeIn 1s forwards;
+}
+
+@keyframes fadeIn{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+html{
+  scroll-behavior:smooth;
+}
